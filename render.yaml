@@ -1,0 +1,51 @@
+# Render Blueprint — creates the whole KD Pocket Zone preview in one step.
+# In Render: New → Blueprint → pick this GitHub repo → Apply.
+#
+# PREVIEW SETUP (free): the API sleeps after 15 minutes without visitors (first visit then
+# takes about a minute), and its database + uploaded photos reset whenever it restarts.
+# Fine for showing the client — see README "Going live" before taking real orders.
+
+services:
+  # The shop website (React). Free, always on.
+  - type: web
+    name: kd-pocket-zone
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+    routes:
+      # Send API calls and product photos to the API service, so the site needs no extra setup.
+      # If Render gives the API a different address than below, update these two lines.
+      - type: rewrite
+        source: /api/*
+        destination: https://kd-pocket-zone-api.onrender.com/api/*
+      - type: rewrite
+        source: /uploads/*
+        destination: https://kd-pocket-zone-api.onrender.com/uploads/*
+      # Every other page is handled by React Router.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # The Spring Boot API. Free plan, Singapore (closest region to the Philippines).
+  - type: web
+    name: kd-pocket-zone-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    region: singapore
+    healthCheckPath: /api/products
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true   # random password — find it in Render → kd-pocket-zone-api → Environment
+      - key: SEED_DEMO_DATA
+        value: "true"         # fill the preview with sample products and orders
+      - key: CORS_ORIGINS
+        value: https://kd-pocket-zone.onrender.com,http://localhost:5173
+      - key: SHOP_TIMEZONE
+        value: Asia/Manila
