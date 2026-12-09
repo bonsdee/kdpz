@@ -98,7 +98,8 @@ p { margin: 0; }
 }
 textarea.input { resize: vertical; }
 .input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45, 99, 234, 0.15); }
-.field { display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px; font-size: 14px; font-weight: 600; }
+.field { display: flex; flex-direction: column; gap: 6px; flex: none; font-size: 14px; font-weight: 600; }
+.field-row > .field { flex: 1 1 200px; } /* side by side in a row; never stretched tall in a column */
 .field small { font-weight: 500; }
 .field-row { display: flex; gap: 16px; flex-wrap: wrap; }
 .field-error { color: var(--red); }
@@ -274,7 +275,7 @@ kbd { font-family: inherit; font-size: 12px; border: 1px solid #d5dcea; backgrou
 .summary, .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
 .summary { flex: 1 1 300px; position: sticky; top: 90px; }
 .cart-layout > .form-card { flex: 999 1 520px; }
-.form-title { font-size: 20px; }
+.form-title, .section .form-title { font-size: 20px; letter-spacing: -0.01em; }
 .summary-row { display: flex; justify-content: space-between; gap: 12px; }
 .summary-row.total { border-top: 1px solid var(--line); padding-top: 12px; font-size: 18px; }
 
