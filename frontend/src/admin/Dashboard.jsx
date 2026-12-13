@@ -158,6 +158,8 @@ export default function Dashboard() {
             <div className="two-col">
               <section className="panel grow flush">
                 <div className="panel-head padded"><h2>Recent orders</h2><Link to="/admin/orders" className="link">All orders →</Link></div>
+                {d.recentOrders.length === 0 && <p className="muted small padded">No orders yet — they'll show up here as soon as customers check out.</p>}
+                {d.recentOrders.length > 0 && (
                 <div className="table-wrap">
                   <table>
                     <thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th className="r">Total</th><th>Status</th></tr></thead>
@@ -174,6 +176,7 @@ export default function Dashboard() {
                     </tbody>
                   </table>
                 </div>
+                )}
               </section>
               <section className="panel">
                 <div className="panel-head"><h2>Top sellers</h2></div>

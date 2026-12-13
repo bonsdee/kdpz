@@ -60,8 +60,8 @@ public class CustomerOrder {
 
     @PrePersist
     void onCreate() {
-        if (createdAt == null) createdAt = Instant.now();
-        updatedAt = Instant.now();
+        createdAt = Instant.now();
+        updatedAt = createdAt;
     }
 
     @PreUpdate
@@ -104,8 +104,6 @@ public class CustomerOrder {
     public String getTrackingNumber() { return trackingNumber; }
     public void setTrackingNumber(String trackingNumber) { this.trackingNumber = trackingNumber; }
     public Instant getCreatedAt() { return createdAt; }
-    /** Only used by the demo-data seeder to spread orders over past days. */
-    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
     public List<OrderItem> getItems() { return items; }
 }

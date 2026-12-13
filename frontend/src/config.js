@@ -4,8 +4,9 @@ export const SHOP = {
   name: 'KD Pocket Zone',
   email: '[your-email@example.com]',
   facebook: 'https://facebook.com/[your-page]',
-  rating: '[4.9]',
-  ordersShipped: '[X,XXX]',
+  // Optional trust badges on the home page. Leave as null to hide them.
+  rating: null, // e.g. '4.9' once you have real Facebook reviews
+  ordersShipped: null, // e.g. '1,200' once you've shipped that many
 };
 
 export const PAYMENT_METHODS = ['GCash', 'Bank transfer', 'Cash on delivery'];
@@ -15,13 +16,14 @@ export const PAYMENT_INSTRUCTIONS =
   'Send your payment to [GCash 09XX XXX XXXX — Your Name] and reply to our email with a screenshot. ' +
   'We pack your order as soon as payment is confirmed.';
 
-// The weekly market note on the home page. Update it every Friday.
-export const WEEKLY_BRIEF = {
-  date: 'Dec 7',
-  readTime: '2 min read',
-  title: 'Prismatic packs cool off as Charizard ex keeps climbing',
-  tags: ['3 movers', '1 restock'],
-};
+// Optional weekly market note on the home page. Leave as null to hide it. Example:
+// export const WEEKLY_BRIEF = {
+//   date: 'Dec 20',
+//   readTime: '2 min read',
+//   title: 'What moved this week in sealed and singles',
+//   tags: ['3 movers', '1 restock'],
+// };
+export const WEEKLY_BRIEF = null;
 
 export const FAQ = [
   {

@@ -10,7 +10,6 @@ public record AppProperties(
         Admin admin,
         Cors cors,
         String uploadDir,
-        boolean seedDemoData,
         String timezone,
         Shipping shipping,
         Pricing pricing

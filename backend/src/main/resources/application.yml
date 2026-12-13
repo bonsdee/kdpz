@@ -28,7 +28,6 @@ app:
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
   upload-dir: ${UPLOAD_DIR:./uploads}
-  seed-demo-data: ${SEED_DEMO_DATA:true}   # fills an empty database with sample products and orders
   timezone: ${SHOP_TIMEZONE:Asia/Manila}   # used to group sales by day on the dashboard
   shipping:
     flat-fee: ${SHIPPING_FLAT_FEE:0}       # e.g. 150

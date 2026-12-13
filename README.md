@@ -26,9 +26,9 @@ cd backend
 ./mvnw spring-boot:run          # Windows: mvnw.cmd spring-boot:run
 ```
 
-The API starts on http://localhost:8080. On the first run it creates a database in
-`backend/data/` and fills it with **sample products and orders** so every page has
-something to show.
+The API starts on http://localhost:8080. On the first run it creates an empty database in
+`backend/data/`. Sign in at `/admin` and add your products — the shop shows "Coming soon"
+until you do.
 
 ### 2. Start the website (terminal 2)
 
@@ -95,7 +95,6 @@ Set these as environment variables (or edit `backend/src/main/resources/applicat
 | Variable | Default | What it does |
 |---|---|---|
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | `admin` / `changeme` | Admin login — **change the password** |
-| `SEED_DEMO_DATA` | `true` | Fill an empty database with sample data. Set `false` for your real shop |
 | `SHIPPING_FLAT_FEE` | `0` | Shipping fee added to every order, e.g. `150` |
 | `SHIPPING_FREE_OVER` | `0` | Free shipping at or above this subtotal, e.g. `2000` (`0` = never) |
 | `CORS_ORIGINS` | `http://localhost:5173` | Website address(es) allowed to call the API, comma-separated |
@@ -105,8 +104,7 @@ Set these as environment variables (or edit `backend/src/main/resources/applicat
 Repricing rules (`app.pricing` in `application.yml`): suggested price = **97% of market**, rounded
 to ₱10 (₱50 above ₱1,000); cards are flagged when **5%+** away from market.
 
-**Start fresh with your own products:** stop the API, delete `backend/data/`, start it with
-`SEED_DEMO_DATA=false`.
+**Start fresh:** stop the API and delete `backend/data/` — the next start creates an empty database.
 
 ---
 

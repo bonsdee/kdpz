@@ -31,6 +31,10 @@ export default function Home() {
     PACK: all.filter((p) => p.type === 'PACK').length,
     BUNDLE: all.filter((p) => p.type === 'BUNDLE').length,
   };
+  const liveIndexes = (indexes.data || []).filter((x) => Number(x.value) > 0);
+  const showHeroSide = Boolean(WEEKLY_BRIEF) || liveIndexes.length > 0;
+  // Hide "Top movers" until there's real price history (it appears by itself once prices change).
+  const showMovers = movers.loading || (movers.data || []).length > 0 || range !== '7D';
   const fresh = [...all.filter((p) => p.featured && p.inStock), ...all.filter((p) => !p.featured && p.inStock)].slice(0, 4);
   // Changing this key replays the stagger animation when new movers arrive.
   const moversKey = `${range}-${(movers.data || []).map((m) => m.id).join('.')}`;
@@ -61,13 +65,15 @@ export default function Home() {
               <Link to="/shop?type=PACK" className="btn glass">Shop sealed</Link>
             </div>
             <div className="trust-row enter" style={{ '--d': '650ms' }}>
-              <span><strong className="stars">★★★★★</strong> {SHOP.rating} on Facebook</span>
-              <span>{SHOP.ordersShipped} orders shipped</span>
+              {SHOP.rating && <span><strong className="stars">★★★★★</strong> {SHOP.rating} on Facebook</span>}
+              {SHOP.ordersShipped && <span>{SHOP.ordersShipped} orders shipped</span>}
               <span>Ships nationwide</span>
             </div>
           </div>
 
+          {showHeroSide && (
           <div className="hero-side enter-right" style={{ '--d': '350ms' }}>
+            {WEEKLY_BRIEF && (
             <div className="glass bubble bubble-right brief float" style={{ '--float-delay': '0s' }}>
               <div className="brief-top">
                 <span>KDPZ Weekly Brief · {WEEKLY_BRIEF.date}</span>
@@ -80,9 +86,9 @@ export default function Home() {
                 ))}
               </div>
             </div>
+            )}
             <div className="index-grid">
-              {indexes.loading && !indexes.data && <Loading />}
-              {(indexes.data || []).map((x, i) => (
+              {liveIndexes.map((x, i) => (
                 <div key={x.key} className="glass index-card float" style={{ '--float-delay': `${-2 - i * 2.5}s` }}>
                   <span className="muted small">{x.name}</span>
                   <strong className="num">
@@ -94,11 +100,13 @@ export default function Home() {
               ))}
             </div>
           </div>
+          )}
         </div>
       </section>
 
       <Ticker items={ticker.data} />
 
+      {showMovers && (
       <Reveal as="section" id="movers" className="container section">
         <div className="section-head">
           <h2>Top movers</h2>
@@ -127,20 +135,21 @@ export default function Home() {
             </Link>
           ))}
         </div>
-        {movers.data && movers.data.length === 0 && <p className="muted">Record a few market prices in the admin to see movers here.</p>}
+        {movers.data && movers.data.length === 0 && <p className="muted">No price changes in this period yet.</p>}
       </Reveal>
+      )}
 
       <Reveal as="section" className="container section-tight category-grid stagger">
         <Link to="/shop?type=SINGLE" className="category cat-blue" style={{ '--i': 0 }}>
-          <span>{counts.SINGLE} cards</span>
+          <span>{counts.SINGLE ? `${counts.SINGLE} ${counts.SINGLE === 1 ? 'card' : 'cards'}` : 'Coming soon'}</span>
           <strong>Singles <span className="arrow" aria-hidden="true">→</span></strong>
         </Link>
         <Link to="/shop?type=PACK" className="category cat-mint" style={{ '--i': 1 }}>
-          <span>{counts.PACK} products</span>
+          <span>{counts.PACK ? `${counts.PACK} ${counts.PACK === 1 ? 'product' : 'products'}` : 'Coming soon'}</span>
           <strong>Sealed packs <span className="arrow" aria-hidden="true">→</span></strong>
         </Link>
         <Link to="/shop?type=BUNDLE" className="category cat-red" style={{ '--i': 2 }}>
-          <span>{counts.BUNDLE} bundles</span>
+          <span>{counts.BUNDLE ? `${counts.BUNDLE} ${counts.BUNDLE === 1 ? 'bundle' : 'bundles'}` : 'Coming soon'}</span>
           <strong>Bundles <span className="arrow" aria-hidden="true">→</span></strong>
         </Link>
       </Reveal>
@@ -152,6 +161,7 @@ export default function Home() {
         </div>
         {products.loading && !products.data && <Loading />}
         <ErrorNote error={products.error} onRetry={products.reload} />
+        {products.data && fresh.length === 0 && <p className="muted">New stock is on the way — check back soon.</p>}
         <div className="product-grid stagger">
           {fresh.map((p, i) => (
             <ProductCard key={p.id} product={p} style={{ '--i': i }} />
@@ -165,7 +175,7 @@ export default function Home() {
           <div className="sell-body">
             <div className="sell-copy">
               <h2>Sell or trade your cards to KD Pocket Zone.</h2>
-              <p>Get a cash or store-credit offer based on current market prices. Store credit pays [10%] more.</p>
+              <p>Get a cash or store-credit offer based on current market prices.</p>
               <a className="btn btn-dark btn-shine" href={`mailto:${SHOP.email}?subject=Cards%20to%20sell`}>Get an offer</a>
             </div>
             <ol className="steps stagger">

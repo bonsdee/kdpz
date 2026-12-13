@@ -2,8 +2,8 @@
 # In Render: New → Blueprint → pick this GitHub repo → Apply.
 #
 # PREVIEW SETUP (free): the API sleeps after 15 minutes without visitors (first visit then
-# takes about a minute), and its database + uploaded photos reset whenever it restarts.
-# Fine for showing the client — see README "Going live" before taking real orders.
+# takes about a minute), and its database + uploaded photos are wiped whenever it restarts.
+# Products you add here will NOT stay — see README "Going live" before taking real orders.
 
 services:
   # The shop website (React). Free, always on.
@@ -43,8 +43,6 @@ services:
         value: admin
       - key: ADMIN_PASSWORD
         generateValue: true   # random password — find it in Render → kd-pocket-zone-api → Environment
-      - key: SEED_DEMO_DATA
-        value: "true"         # fill the preview with sample products and orders
       - key: CORS_ORIGINS
         value: https://kd-pocket-zone.onrender.com,http://localhost:5173
       - key: SHOP_TIMEZONE
