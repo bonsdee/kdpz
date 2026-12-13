@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import Glows from '../components/Glows.jsx';
 import { ErrorNote } from '../components/Status.jsx';
 import logo from '../assets/logo.png';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 export default function Login() {
   const { login, loggedIn } = useAuth();
@@ -32,6 +33,7 @@ export default function Login() {
   return (
     <div className="login-page">
       <Glows />
+      <ThemeToggle className="corner-toggle" />
       <form className="glass login-card" onSubmit={submit}>
         <img src={logo} alt="KD Pocket Zone logo" width="56" height="56" />
         <h1>KDPZ Hub</h1>

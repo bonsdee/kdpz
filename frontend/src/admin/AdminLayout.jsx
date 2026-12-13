@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import logo from '../assets/logo.png';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 export default function AdminLayout() {
   const { logout } = useAuth();
@@ -21,7 +22,10 @@ export default function AdminLayout() {
           </nav>
           <div className="admin-side-foot">
             <Link to="/" className="link">View shop →</Link>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={logout}>Sign out</button>
+            <div className="btn-row">
+              <ThemeToggle />
+              <button type="button" className="btn btn-ghost btn-sm" onClick={logout}>Sign out</button>
+            </div>
           </div>
         </aside>
         <main className="admin-main">

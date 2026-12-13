@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import logo from '../assets/logo.png';
+import ThemeToggle from './ThemeToggle.jsx';
 
 export default function Header() {
   const { count } = useCart();
@@ -52,6 +53,7 @@ export default function Header() {
             <kbd>⌘K</kbd>
           </form>
           <div className="header-actions">
+            <ThemeToggle />
             <span className="currency">₱ PHP</span>
             <Link to="/cart" className="btn btn-primary btn-sm">
               Cart {count > 0 && <span className="count-badge">{count}</span>}
